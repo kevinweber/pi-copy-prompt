@@ -19,7 +19,7 @@ pi install npm:@kevinweber/pi-copy-prompt
 
 The `⌘Y` shortcut requires your IDE or terminal to forward `super+y` as the escape sequence `[121;9u`. Whether this works out of the box depends on your environment.
 
-**VS Code (integrated terminal):** VS Code sends this sequence automatically from version 1.86 onwards via the kitty keyboard protocol. If `⌘Y` does not trigger the extension, add this rule to `~/Library/Application Support/Code/User/keybindings.json`:
+**VS Code (integrated terminal):** May work out of the box depending on your VS Code version and terminal settings. If `⌘Y` does not trigger the extension, add this rule to `~/Library/Application Support/Code/User/keybindings.json`:
 
 ```json
 {
