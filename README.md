@@ -15,6 +15,25 @@ pi install npm:@kevinweber/pi-copy-prompt
 - Leaves the clipboard unchanged when the draft is empty or whitespace-only.
 - Reports clipboard errors.
 
+## Keybinding setup
+
+The `⌘Y` shortcut requires your IDE or terminal to forward `super+y` as the escape sequence `[121;9u`. Whether this works out of the box depends on your environment.
+
+**VS Code (integrated terminal):** VS Code sends this sequence automatically from version 1.86 onwards via the kitty keyboard protocol. If `⌘Y` does not trigger the extension, add this rule to `~/Library/Application Support/Code/User/keybindings.json`:
+
+```json
+{
+  "key": "cmd+y",
+  "command": "workbench.action.terminal.sendSequence",
+  "args": { "text": "\u001b[121;9u" },
+  "when": "terminalFocus"
+}
+```
+
+**Antigravity IDE:** Same JSON format as VS Code, but keybindings live at `~/Library/Application Support/Antigravity IDE/User/keybindings.json`.
+
+**Other environments:** Consult your terminal emulator's documentation for binding a key to a custom escape sequence. The sequence Pi listens for is `[121;9u`.
+
 ## Compatibility and privacy
 
 Requires Node.js >=22.19.0 and Pi with custom-editor and expanded-paste support.
